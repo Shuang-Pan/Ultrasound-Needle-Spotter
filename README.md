@@ -1,3 +1,9 @@
+# Ultrasound Needle Spotter
+
+**Goal**: Use a combined soft-body and ultrasound simulation to generate data of a simulated needle being moved in a leg near the femoral artery. Use that data to train and test a Convolutional Neural Net (CNN) computer vision program to locate the needle tip given different needle acoustic properties.
+
+## Computer Vision Model
+
 Default model: FM U-Net (trained on separate FM frames). Use the model selector to compare the original Wijata CNN on the same image. Tip marker is a geometric estimate.
 Open Needle_Spotter_Offline.html. Choose a PNG from 01_Test_Images. Compare with the matching filename in 02_Answers.
 Yellow = model prediction of the needle. Magenta cross = estimated tip.
