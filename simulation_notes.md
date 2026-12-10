@@ -3,7 +3,7 @@
 ## Parameters for data generation
 
 To generate data for the needle-spotter algorithm to train/test on, we will choose $n$ parameters each with $p_i$ parameter values. 
-From there we will create $\pi p_i$ different runs corresponding to each combination of parameters.
+From there we will create $\Pi_{i = 1}^n p_i$ different runs corresponding to each combination of parameters.
 
 *Needle x-location*: Range of -5mm - 5mm starting from current position
 *Needle y-location*: Range of -5mm - 5mm starting from current position
