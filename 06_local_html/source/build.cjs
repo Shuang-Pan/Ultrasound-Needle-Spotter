@@ -1,0 +1,5 @@
+const fs=require('fs'),z=require('zlib'),read=p=>fs.readFileSync(p,'utf8'),lib='node_modules/',ort=lib+'onnxruntime-web/dist/ort',bin=p=>z.gzipSync(fs.readFileSync(p),{level:9}).toString('base64');
+let app=read('app.js').replace('__OFFSETS__',read('offsets.json').trim()).replace('__TEMP__',JSON.parse(read('../../04_unet_model/settings.json')).temperature).replace('__MODEL__',bin('../../04_unet_model/model.onnx')).replace('__MODULE__',z.gzipSync(read(ort+'-wasm-simd-threaded.mjs').replace('new URL("ort-wasm-simd-threaded.wasm",import.meta.url)','new URL(location.href)')).toString('base64')).replace('__WASM__',bin(ort+'-wasm-simd-threaded.wasm'));
+let libs=[lib+'fflate/umd/index.js',lib+'mediabunny/dist/bundles/mediabunny.min.cjs',ort+'.wasm.min.js'].map(read).join('\n;\n').replace(/<\/script/gi,'<\\/script');
+let license='ONNX Runtime - Copyright (c) Microsoft Corporation. All rights reserved. MIT License.\n'+read(lib+'fflate/LICENSE')+'\n'+read(lib+'mediabunny/LICENSE');
+fs.writeFileSync('../ultrasound_needle_tracking.html',read('page.html').replace('__LICENSE__',()=>license.replaceAll('<','&lt;')).replace('__LIBS__',()=>libs).replace('__APP__',()=>app))

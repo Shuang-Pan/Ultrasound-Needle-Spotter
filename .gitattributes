@@ -1,0 +1,4 @@
+06_local_html/** text eol=lf
+04_unet_model/*.pt binary
+04_unet_model/*.onnx binary
+05_results_analysis/**/*.csv text eol=lf
